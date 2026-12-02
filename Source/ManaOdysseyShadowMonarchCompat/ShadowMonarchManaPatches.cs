@@ -54,6 +54,7 @@ namespace ManaOdysseyShadowMonarchCompat
             CompManaCore core = pawn.TryGetComp<CompManaCore>();
             CompManaCast mana = pawn.TryGetComp<CompManaCast>();
             if (core == null || !core.IsMage || mana == null) return false;
+            if (ManaCastUtility.FreeMana) return true;
             return mana.Mana >= Cost(extension, pawn);
         }
     }
