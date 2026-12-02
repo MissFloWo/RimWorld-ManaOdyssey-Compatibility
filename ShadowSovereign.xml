@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <!-- ==================== Level 1 ==================== -->
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_SoulRend</defName>
+    <label>crippling bolt</label>
+    <description>Hit a hostile pawn or wild animal with a bolt of psychic damage. It is left in severe pain, dazed and slowed, fading over about half a day.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/CripplingBolt</iconPath>
+    <abilityClass>ShadowMonarch.Ability_SoulRend</abilityClass>
+    <castTime>30</castTime>
+    <range>24.9</range>
+    <targetMode>Pawn</targetMode>
+    <chance>1</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>PsycastPsychicPulse</castSound>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetBuildings>false</canTargetBuildings>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetHumans>true</canTargetHumans>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>1</level>
+        <order>1</order>
+        <psyfocusCost>0.15</psyfocusCost>
+        <entropyGain>25</entropyGain>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <!-- ==================== Level 2 ==================== -->
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_ShadowDrain</defName>
+    <label>consume shadow</label>
+    <description>Pick one of your shadows to consume. It is destroyed for good, and you regain psyfocus; higher-ranked shadows restore more. Costs no psyfocus to cast.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/ConsumeShadow</iconPath>
+    <abilityClass>ShadowMonarch.Ability_ShadowDrain</abilityClass>
+    <castTime>30</castTime>
+    <targetMode>Self</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>PsycastPsychicPulse</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>2</level>
+        <order>1</order>
+        <psyfocusCost>0</psyfocusCost>
+        <entropyGain>0</entropyGain>
+        <prerequisites>
+          <li>SM_SoulRend</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <!-- ==================== Level 3 ==================== -->
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_ShadowSurge</defName>
+    <label>empower army</label>
+    <description>Empower all your active shadows for one day: much faster, better armored, quicker to strike and far more accurate.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/EmpowerArmy</iconPath>
+    <abilityClass>ShadowMonarch.Ability_ShadowSurge</abilityClass>
+    <castTime>60</castTime>
+    <targetMode>Self</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>Psycast_Neuroquake_Effect</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>3</level>
+        <order>1</order>
+        <psyfocusCost>0.35</psyfocusCost>
+        <entropyGain>30</entropyGain>
+        <prerequisites>
+          <li>SM_SoulRend</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_ShadowStrike</defName>
+    <label>shadow assassin</label>
+    <description>Your highest-ranked shadow teleports next to a hostile target, hits it with heavy psychic damage, then teleports back. Higher-ranked shadows hit harder.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/ShadowAssassin</iconPath>
+    <abilityClass>ShadowMonarch.Ability_ShadowStrike</abilityClass>
+    <castTime>30</castTime>
+    <range>40.9</range>
+    <targetMode>Pawn</targetMode>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>Psycast_Skip_Entry</castSound>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetHumans>true</canTargetHumans>
+      <canTargetMechs>true</canTargetMechs>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>3</level>
+        <order>2</order>
+        <psyfocusCost>0.15</psyfocusCost>
+        <entropyGain>15</entropyGain>
+        <prerequisites>
+          <li>SM_ShadowDrain</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <!-- ==================== Level 4 ==================== -->
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_ShadowForm</defName>
+    <label>shadow form</label>
+    <description>Turn yourself into living smoke for about half a day: greatly increased melee dodge, armor and movement speed.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/ShadowForm</iconPath>
+    <abilityClass>ShadowMonarch.Ability_ShadowForm</abilityClass>
+    <castTime>30</castTime>
+    <targetMode>Self</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>Psycast_Skip_Entry</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>4</level>
+        <order>1</order>
+        <psyfocusCost>0.25</psyfocusCost>
+        <entropyGain>20</entropyGain>
+        <prerequisites>
+          <li>SM_ShadowStrike</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_VoidHarvest</defName>
+    <label>life drain</label>
+    <description>Drain the life from every hostile in the target area, dealing psychic damage to each and healing your shadows' wounds with what you take.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/LifeDrain</iconPath>
+    <abilityClass>ShadowMonarch.Ability_VoidHarvest</abilityClass>
+    <castTime>60</castTime>
+    <range>24.9</range>
+    <radius>8.9</radius>
+    <targetMode>Location</targetMode>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>PsycastPsychicPulse</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>4</level>
+        <order>2</order>
+        <psyfocusCost>0.20</psyfocusCost>
+        <entropyGain>20</entropyGain>
+        <prerequisites>
+          <li>SM_ShadowDrain</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <!-- ==================== Level 5 ==================== -->
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_MonarchsWrath</defName>
+    <label>legion beam</label>
+    <description>Your whole army channels its power into one hostile target for a single huge burst of psychic damage. Every active shadow you command adds more damage. Needs at least one shadow.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/LegionBeam</iconPath>
+    <abilityClass>ShadowMonarch.Ability_MonarchsWrath</abilityClass>
+    <castTime>60</castTime>
+    <range>40.9</range>
+    <targetMode>Pawn</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>Psycast_Neuroquake_Effect</castSound>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetHumans>true</canTargetHumans>
+      <canTargetMechs>true</canTargetMechs>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>5</level>
+        <order>2</order>
+        <psyfocusCost>0.50</psyfocusCost>
+        <entropyGain>60</entropyGain>
+        <prerequisites>
+          <li>SM_VoidHarvest</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>SM_AriseMonarch</defName>
+    <label>crown of shadows</label>
+    <description>Crown yourself with your army's power for one day. Your speed, armor and combat skill rise with the number of active shadows you command, peaking at 10.</description>
+    <iconPath>UI_ShadowMonarch/Abilities/CrownOfShadows</iconPath>
+    <abilityClass>ShadowMonarch.Ability_AriseMonarch</abilityClass>
+    <castTime>120</castTime>
+    <targetMode>Self</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <chance>0</chance>
+    <needsTicking>true</needsTicking>
+    <goodwillImpact>0</goodwillImpact>
+    <castSound>Psycast_Neuroquake_Effect</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>SM_ShadowSovereignPath</path>
+        <level>5</level>
+        <order>1</order>
+        <psyfocusCost>0.50</psyfocusCost>
+        <entropyGain>60</entropyGain>
+        <prerequisites>
+          <li>SM_ShadowForm</li>
+          <li>SM_ShadowSurge</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+</Defs>

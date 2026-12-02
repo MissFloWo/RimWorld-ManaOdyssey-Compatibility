@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>SM_ShadowMonarchTrait</defName>
+    <label>Shadow Monarch</label>
+    <description>This pawn has awakened to the power of the Shadow Monarch, standing between death and dominion. Their psychic potential burns brighter than any ordinary being.</description>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Shadow Monarch</label>
+        <description>Awakened to the power of the Shadow Monarch.</description>
+        <degree>0</degree>
+        <statOffsets>
+          <PsychicSensitivity>0.15</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>SM_Echoless</defName>
+    <label>echoless</label>
+    <description>A pawn raised from death as a shadow soldier, hollowed out, socially adrift from the living.</description>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>echoless</label>
+        <description>Pulled from death and bound to a monarch's will, [PAWN_nameDef] is a shadow wearing a person's shape. The living can still speak to it, but the words find nothing to land on. Warmth and grief alike just fall into the dark.</description>
+        <degree>0</degree>
+        <statOffsets>
+          <SocialImpact>-0.5</SocialImpact>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

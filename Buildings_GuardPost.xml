@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>SM_GuardPostBuilding</defName>
+    <label>shadow guard post</label>
+    <description>A marked position where a shadow soldier stands guard when idle. Assign a shadow to this post and they will return here whenever they have nothing else to do.</description>
+    <thingClass>ShadowMonarch.Building_GuardPost</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Misc/MeditationSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(220,50,50,255)</color>
+    </graphicData>
+    <uiIconColor>(220,50,50,255)</uiIconColor>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <WorkToBuild>200</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,0)</interactionCellOffset>
+    <fillPercent>0</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <costList>
+      <Steel>50</Steel>
+      <Silver>25</Silver>
+    </costList>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <comps>
+      <li Class="ShadowMonarch.CompProperties_GuardPost" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

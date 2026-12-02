@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  <VanillaPsycastsExpanded.PsycasterPathDef>
+    <defName>SM_ShadowMonarchPath</defName>
+    <label>Shadow Monarch</label>
+    <description>Command the dead. Extract shadows from fallen enemies and build a personal army that answers only to you.</description>
+    <background>UI_ShadowMonarch/Tree/MonarchPath</background>
+    <altBackground>UI_ShadowMonarch/Tree/MonarchPath</altBackground>
+    <tab>Misc</tab>
+    <lockedReason>Awakening.</lockedReason>
+    <tooltip>Command the dead. Extract shadows from fallen enemies and build a personal army that answers only to you.</tooltip>
+  </VanillaPsycastsExpanded.PsycasterPathDef>
+  <VanillaPsycastsExpanded.PsycasterPathDef>
+    <defName>SM_ShadowSovereignPath</defName>
+    <label>Shadow Sovereign</label>
+    <description>Harness the power of your shadow army. Drain, strike, and transcend mortal limits.</description>
+    <background>UI_ShadowMonarch/Tree/SovereignPath</background>
+    <altBackground>UI_ShadowMonarch/Tree/SovereignPath</altBackground>
+    <tab>Misc</tab>
+    <lockedReason>Shadow Dom.</lockedReason>
+    <tooltip>Draw upon your shadow army's power to fuel devastating abilities and transform yourself.</tooltip>
+  </VanillaPsycastsExpanded.PsycasterPathDef>
+</Defs>
