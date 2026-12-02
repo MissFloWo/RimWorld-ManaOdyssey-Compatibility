@@ -8,13 +8,11 @@ using UnityEngine;
 using VanillaPsycastsExpanded;
 using VEF.Abilities;
 using Verse;
+using Ability = VEF.Abilities.Ability;
+using AbilityDef = VEF.Abilities.AbilityDef;
 
 namespace ManaOdysseyShadowMonarchCompat
 {
-    /// <summary>
-    /// Converts the psyfocus cost on Shadow Monarch abilities into a share of
-    /// the caster's Mana Odyssey reserve. Other VPE psycasts are untouched.
-    /// </summary>
     [StaticConstructorOnStartup]
     internal static class Startup
     {
@@ -44,7 +42,6 @@ namespace ManaOdysseyShadowMonarchCompat
             StatDef costFactor = DefDatabase<StatDef>.GetNamedSilentFail("VPE_PsyfocusCostFactor");
             if (costFactor != null) factor = pawn.GetStatValue(costFactor);
 
-            // A psyfocus cost of 0.20 becomes 20% of this pawn's mana reserve.
             return Mathf.Max(0f, extension.psyfocusCost * factor * mana.MaxMana);
         }
 
@@ -59,7 +56,6 @@ namespace ManaOdysseyShadowMonarchCompat
         }
     }
 
-    // Stop VPE from charging psyfocus for Shadow Monarch abilities.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.GetPsyfocusUsedByPawn))]
     internal static class Patch_GetPsyfocusUsedByPawn
     {
@@ -71,8 +67,6 @@ namespace ManaOdysseyShadowMonarchCompat
         }
     }
 
-    // Shadow Monarch should not require VPE's psycaster implant, psyfocus,
-    // or entropy system. Keep its VPE path restrictions and downed check.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.IsEnabledForPawn))]
     internal static class Patch_IsEnabledForPawn
     {
@@ -81,8 +75,7 @@ namespace ManaOdysseyShadowMonarchCompat
             if (!ShadowMonarchMana.IsTarget(ability?.def)) return true;
 
             Pawn pawn = ability.pawn;
-            if (__instance.path != null && !__instance.path.CanPawnUnlock(pawn) &&
-                !__instance.path.ignoreLockRestrictionsForNeurotrainers)
+            if (__instance.path != null && !__instance.path.CanPawnUnlock(pawn))
             {
                 reason = __instance.path.lockedReason;
                 __result = false;
@@ -113,8 +106,6 @@ namespace ManaOdysseyShadowMonarchCompat
         }
     }
 
-    // Pay mana here and skip VPE's original Cast method, which expects a
-    // psycast implant and would otherwise charge entropy.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.Cast))]
     internal static class Patch_Cast
     {
@@ -124,7 +115,7 @@ namespace ManaOdysseyShadowMonarchCompat
 
             CompManaCast mana = ability.pawn.TryGetComp<CompManaCast>();
             float cost = ShadowMonarchMana.Cost(__instance, ability.pawn);
-            if (mana != null && mana.TrySpend(cost)) return false;
+            if (mana != null && (ManaCastUtility.FreeMana || mana.TrySpend(cost))) return false;
 
             Messages.Message("Not enough Mana Odyssey mana to cast " + ability.def.label + ".",
                 ability.pawn, MessageTypeDefOf.RejectInput, false);
@@ -132,7 +123,6 @@ namespace ManaOdysseyShadowMonarchCompat
         }
     }
 
-    // Replace the psyfocus line in the ability description with the mana cost.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.GetDescription))]
     internal static class Patch_GetDescription
     {
