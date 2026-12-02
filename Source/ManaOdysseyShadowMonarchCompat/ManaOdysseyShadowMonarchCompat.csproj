@@ -16,6 +16,7 @@
     <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(ModsPath)\ManaOdyssey</ManaOdysseyPath>
     <VPEPath Condition="'$(VPEPath)' == ''">$(ModsPath)\VanillaPsycastsExpanded</VPEPath>
     <VEFPath Condition="'$(VEFPath)' == ''">$(ModsPath)\VanillaExpandedFramework</VEFPath>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(HarmonyDll)</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
