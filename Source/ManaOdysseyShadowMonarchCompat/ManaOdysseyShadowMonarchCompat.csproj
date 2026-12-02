@@ -15,6 +15,7 @@
     <ModsPath Condition="'$(ModsPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods</ModsPath>
     <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(ModsPath)\ManaOdyssey</ManaOdysseyPath>
     <VPEPath Condition="'$(VPEPath)' == ''">$(ModsPath)\VanillaPsycastsExpanded</VPEPath>
+    <VEFPath Condition="'$(VEFPath)' == ''">$(ModsPath)\VanillaExpandedFramework</VEFPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
@@ -22,5 +23,6 @@
     <Reference Include="0Harmony"><HintPath>$(ModsPath)\Harmony\Current\Assemblies\0Harmony.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="AManaOdyssey"><HintPath>$(ManaOdysseyPath)\Assemblies\AManaOdyssey.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="VanillaPsycastsExpanded"><HintPath>$(VPEPath)\1.7\Assemblies\VanillaPsycastsExpanded.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="VEF"><HintPath>$(VEFPath)\1.7\Assemblies\VEF.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>
 </Project>
