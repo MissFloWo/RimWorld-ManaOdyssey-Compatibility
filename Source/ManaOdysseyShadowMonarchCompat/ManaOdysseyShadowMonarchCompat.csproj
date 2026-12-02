@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <OutputPath>..\..\1.7\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
     <AssemblyName>ManaOdysseyShadowMonarchCompat</AssemblyName>
     <RootNamespace>ManaOdysseyShadowMonarchCompat</RootNamespace>
-  </PropertyGroup>
-  <PropertyGroup>
-    <RimWorldManagedPath Condition="'$(RimWorldManagedPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldManagedPath>
-    <ModsPath Condition="'$(ModsPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods</ModsPath>
-    <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(ModsPath)\ManaOdyssey</ManaOdysseyPath>
-    <VPEPath Condition="'$(VPEPath)' == ''">$(ModsPath)\VanillaPsycastsExpanded</VPEPath>
-    <VEFPath Condition="'$(VEFPath)' == ''">$(ModsPath)\VanillaExpandedFramework</VEFPath>
-    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(ModsPath)\Harmony\Current\Assemblies\0Harmony.dll</HarmonyDll>
-    <UnityEngineCoreModuleDll Condition="'$(UnityEngineCoreModuleDll)' == ''">$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</UnityEngineCoreModuleDll>
+    <RimWorldPath Condition="'$(RimWorldPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
+    <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(RimWorldPath)\Mods\ManaOdyssey</ManaOdysseyPath>
+    <VPEPath Condition="'$(VPEPath)' == ''">$(RimWorldPath)\Mods\VanillaPsycastsExpanded</VPEPath>
+    <VEFPath Condition="'$(VEFPath)' == ''">$(RimWorldPath)\Mods\VanillaExpandedFramework</VEFPath>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(RimWorldPath)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
-    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityEngineCoreModuleDll)</HintPath><Private>False</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(RimWorldPath)\UnityStubs.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Waylith"><HintPath>$(RimWorldPath)\Waylith.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>False</Private></Reference>
     <Reference Include="AManaOdyssey"><HintPath>$(ManaOdysseyPath)\Assemblies\AManaOdyssey.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="VanillaPsycastsExpanded"><HintPath>$(VPEPath)\1.7\Assemblies\VanillaPsycastsExpanded.dll</HintPath><Private>False</Private></Reference>
