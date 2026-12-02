@@ -1,33 +1,43 @@
 # Mana Odyssey - Shadow Monarch Compatibility
 
-This is a RimWorld 1.7 compatibility mod. It is intended to make Shadow Monarch abilities use Mana Odyssey mana instead of VPE psyfocus.
+A RimWorld 1.7 compatibility mod for Shadow Monarch and Mana Odyssey.
 
-## Current implementation
+## What it does
 
-- Targets Shadow Monarch ability Defs whose names begin with `SM_`.
-- Converts each ability's VPE psyfocus cost into the same fraction of the pawn's Mana Odyssey maximum mana.
-  - Example: a 0.20 psyfocus cost becomes 20% of maximum mana.
-- Prevents VPE from charging psyfocus for those abilities.
-- Checks mana before allowing the ability.
+- Targets Shadow Monarch abilities whose Def names begin with `SM_`.
+- Replaces their VPE psyfocus charge with Mana Odyssey mana.
+- Converts the original psyfocus cost into the same fraction of the pawn's maximum mana.
+  - 0.05 psyfocus cost = 5% of maximum mana.
+  - 0.20 psyfocus cost = 20% of maximum mana.
+  - 0.70 psyfocus cost = 70% of maximum mana.
+- Checks the caster's mana before allowing the ability.
 - Spends mana when the ability is cast.
-- Leaves non-Shadow-Monarch VPE psycasts unchanged.
+- Shows the mana cost in the ability description.
+- Leaves other VPE psycasts untouched.
 
-## Required mods
+The cost calculation also respects the pawn's VPE psyfocus-cost-factor stat. Mana Odyssey's free-mana setting is respected.
 
+## Requirements
+
+- RimWorld 1.7
 - Harmony
 - Mana Odyssey
 - Vanilla Expanded Framework
 - Vanilla Psycasts Expanded
 - Shadow Monarch
+- Royalty and any other dependencies required by those mods
 
-## Important testing note
+## Install
 
-This source project has not yet been compiled or tested in RimWorld. The assembly references in the project file assume the standard Steam folder layout. If your mods are installed in a different location, pass the correct paths to MSBuild or update the project properties.
+1. Download this repository.
+2. Put the extracted folder in RimWorld's Mods folder.
+3. Enable Mana Odyssey, VPE, Shadow Monarch, and this compatibility mod.
+4. Load this compatibility mod after the required mods.
 
-The compatibility patch requires a Mana Odyssey mage core and Mana Odyssey mana component on the caster. It intentionally does not change Shadow Monarch's ability effects, unlock rules, entropy, cooldowns, or targeting.
+## Build status
 
-## Build
+The source code and RimWorld mod metadata are present. The DLL has not yet been compiled or tested in-game. Build the project in Visual Studio with .NET Framework 4.8 and valid paths to your local RimWorld 1.7, Harmony, Mana Odyssey, and VPE assemblies. The project writes the compiled DLL to `1.7/Assemblies/`.
 
-Open the project in Visual Studio and build for .NET Framework 4.8. Make sure the reference paths in the project file point to your installed RimWorld 1.7, Mana Odyssey, Harmony, and Vanilla Psycasts Expanded assemblies.
+## Cost mapping
 
-The resulting DLL is written to `1.7/Assemblies/`.
+The original Shadow Monarch XML costs are fractions of psyfocus. This patch uses those values as fractions of Mana Odyssey's maximum mana reserve. It does not alter Shadow Monarch ability effects, targeting, unlock conditions, or cooldowns.
