@@ -71,29 +71,50 @@ namespace ManaOdysseyShadowMonarchCompat
         }
     }
 
-    // VPE still performs its normal checks. Add the Mana Odyssey affordability check.
+    // Shadow Monarch should not require VPE's psycaster implant, psyfocus,
+    // or entropy system. Keep its VPE path restrictions and downed check.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.IsEnabledForPawn))]
     internal static class Patch_IsEnabledForPawn
     {
-        private static void Postfix(AbilityExtension_Psycast __instance, Ability ability, ref bool __result, ref string reason)
+        private static bool Prefix(AbilityExtension_Psycast __instance, Ability ability, ref bool __result, ref string reason)
         {
-            if (!ShadowMonarchMana.IsTarget(ability?.def)) return;
-            if (!__result) return;
+            if (!ShadowMonarchMana.IsTarget(ability?.def)) return true;
 
-            if (!ShadowMonarchMana.HasMana(ability.pawn, __instance))
+            Pawn pawn = ability.pawn;
+            if (__instance.path != null && !__instance.path.CanPawnUnlock(pawn) &&
+                !__instance.path.ignoreLockRestrictionsForNeurotrainers)
             {
-                CompManaCast mana = ability.pawn.TryGetComp<CompManaCast>();
-                float cost = ShadowMonarchMana.Cost(__instance, ability.pawn);
+                reason = __instance.path.lockedReason;
+                __result = false;
+                return false;
+            }
+
+            if (pawn.Downed)
+            {
+                reason = "IsIncapped".Translate(pawn.LabelShort, pawn);
+                __result = false;
+                return false;
+            }
+
+            if (!ShadowMonarchMana.HasMana(pawn, __instance))
+            {
+                CompManaCast mana = pawn.TryGetComp<CompManaCast>();
+                float cost = ShadowMonarchMana.Cost(__instance, pawn);
                 float have = mana != null ? mana.Mana : 0f;
                 reason = "Not enough Mana Odyssey mana (" +
                          Mathf.FloorToInt(have) + " / " + Mathf.CeilToInt(cost) + ").";
                 __result = false;
+                return false;
             }
+
+            reason = string.Empty;
+            __result = true;
+            return false;
         }
     }
 
-    // Spend mana at the point VPE commits the cast. The original VPE method
-    // still runs, but its psyfocus charge is now zero.
+    // Pay mana here and skip VPE's original Cast method, which expects a
+    // psycast implant and would otherwise charge entropy.
     [HarmonyPatch(typeof(AbilityExtension_Psycast), nameof(AbilityExtension_Psycast.Cast))]
     internal static class Patch_Cast
     {
@@ -103,7 +124,7 @@ namespace ManaOdysseyShadowMonarchCompat
 
             CompManaCast mana = ability.pawn.TryGetComp<CompManaCast>();
             float cost = ShadowMonarchMana.Cost(__instance, ability.pawn);
-            if (mana != null && mana.TrySpend(cost)) return true;
+            if (mana != null && mana.TrySpend(cost)) return false;
 
             Messages.Message("Not enough Mana Odyssey mana to cast " + ability.def.label + ".",
                 ability.pawn, MessageTypeDefOf.RejectInput, false);
