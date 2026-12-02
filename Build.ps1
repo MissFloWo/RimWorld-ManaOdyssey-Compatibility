@@ -4,13 +4,7 @@ $localMods = Join-Path $game "Mods"
 $workshop = "C:\Program Files (x86)\Steam\steamapps\workshop\content\294100"
 $project = Join-Path $PSScriptRoot "Source\ManaOdysseyShadowMonarchCompat\ManaOdysseyShadowMonarchCompat.csproj"
 
-# RimWorld installations differ. Some place assemblies in the game root,
-# while others place them in RimWorldWin64_Data\Managed.
-$managedCandidates = @(
-    $game,
-    (Join-Path $game "RimWorldWin64_Data\Managed"),
-    (Join-Path $game "RimWorldWin64_Data\Managed\")
-)
+$managedCandidates = @($game, (Join-Path $game "RimWorldWin64_Data\Managed"))
 $managed = $managedCandidates | Where-Object {
     Test-Path (Join-Path $_ "Assembly-CSharp.dll")
 } | Select-Object -First 1
@@ -25,11 +19,13 @@ function Find-ModDll([string]$name) {
 }
 
 Write-Host "Finding your installed mod files..."
-if (!$managed) {
-    throw "Could not find Assembly-CSharp.dll in the RimWorld game folder or its Managed folder."
-}
+if (!$managed) { throw "Could not find Assembly-CSharp.dll in the RimWorld game folder or its Managed folder." }
+
+$unityDll = Get-ChildItem -Path $managed -Filter "UnityEngine.CoreModule.dll" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+if (!$unityDll) { throw "Could not find UnityEngine.CoreModule.dll. Send this message to ChatGPT." }
 
 Write-Host "Found RimWorld assemblies in: $managed"
+Write-Host "Found Unity assembly: $($unityDll.FullName)"
 
 $harmonyDll = Find-ModDll "0Harmony.dll"
 $manaDll = Find-ModDll "AManaOdyssey.dll"
@@ -43,10 +39,8 @@ $vefRoot = Split-Path (Split-Path (Split-Path $vefDll -Parent) -Parent) -Parent
 Write-Host "Found all required mod assemblies."
 Write-Host "Building compatibility DLL..."
 
-dotnet build $project -c Release "/p:RimWorldManagedPath=$managed" "/p:ModsPath=$localMods" "/p:ManaOdysseyPath=$manaRoot" "/p:VPEPath=$vpeRoot" "/p:VEFPath=$vefRoot" "/p:HarmonyDll=$harmonyDll"
-if ($LASTEXITCODE -ne 0) {
-    throw "Build failed. Copy the error text and send it to ChatGPT."
-}
+dotnet build $project -c Release "/p:RimWorldManagedPath=$managed" "/p:ModsPath=$localMods" "/p:ManaOdysseyPath=$manaRoot" "/p:VPEPath=$vpeRoot" "/p:VEFPath=$vefRoot" "/p:HarmonyDll=$harmonyDll" "/p:UnityEngineCoreModuleDll=$($unityDll.FullName)"
+if ($LASTEXITCODE -ne 0) { throw "Build failed. Copy the error text and send it to ChatGPT." }
 
 Write-Host ""
 Write-Host "BUILD COMPLETE."
