@@ -20,6 +20,7 @@ The cost calculation respects the pawn's VPE psyfocus-cost-factor stat. Mana Ody
 ## Requirements
 
 - RimWorld 1.7
+- .NET 10 SDK (for building)
 - Harmony
 - Mana Odyssey
 - Vanilla Expanded Framework
@@ -27,27 +28,27 @@ The cost calculation respects the pawn's VPE psyfocus-cost-factor stat. Mana Ody
 - Shadow Monarch
 - Royalty and any other dependencies required by those mods
 
-## Build the DLL on Windows
+## Build on Windows
 
-The source is included, but the compiled DLL is not included yet. Your game files are needed to compile against the correct RimWorld and mod assemblies.
+The source is included. The compiled DLL is generated locally because the build needs your installed RimWorld and mod assemblies.
 
-1. Download this repository using the green Code button, then Download ZIP.
-2. Extract the ZIP.
-3. Open the extracted folder.
-4. Double-click `Build.bat`.
-5. Wait for the build result. The script searches your local Mods folder and Steam Workshop folder for the required DLL files.
-6. If the build succeeds, `1.7/Assemblies/ManaOdysseyShadowMonarchCompat.dll` will be created.
+1. Install the .NET 10 SDK.
+2. Download this repository using the green Code button, then Download ZIP.
+3. Extract the ZIP.
+4. Open the extracted folder.
+5. Double-click `Build.bat`.
+6. If the build succeeds, the DLL will be created at `1.7/Assemblies/ManaOdysseyShadowMonarchCompat.dll`.
 
-You need the .NET 8 SDK or a compatible .NET SDK installed, plus the .NET Framework 4.8 targeting pack. If the script reports a missing assembly or a build error, send the full error text.
+The build script searches your RimWorld Mods folder and Steam Workshop folder for the required mod assemblies. It also expects the RimWorld 1.7 game assemblies in the game folder.
 
 ## Install
 
-After a successful build, place the extracted compatibility mod folder in:
+After building, place the extracted compatibility mod folder in:
 
 `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods`
 
-Enable this mod after Mana Odyssey, Vanilla Expanded Framework, Vanilla Psycasts Expanded, and Shadow Monarch.
+Enable this mod after Harmony, Mana Odyssey, Vanilla Expanded Framework, Vanilla Psycasts Expanded, and Shadow Monarch.
 
 ## Status
 
-Source code and metadata are committed. The DLL still needs to be built locally and tested in-game. This is an initial compatibility implementation, not a verified release.
+The source currently builds successfully against the reported RimWorld 1.7 installation. In-game behavior has not yet been verified.
