@@ -36,8 +36,9 @@ The source is included. The compiled DLL is generated locally because the build 
 2. Download this repository using the green Code button, then Download ZIP.
 3. Extract the ZIP.
 4. Open the extracted folder.
-5. Double-click `Build.bat`.
-6. If the build succeeds, the DLL will be created at `1.7/Assemblies/ManaOdysseyShadowMonarchCompat.dll`.
+5. Open the `Build` folder.
+6. Double-click `Build.bat`.
+7. If the build succeeds, the DLL will be created at `1.7/Assemblies/ManaOdysseyShadowMonarchCompat.dll`.
 
 The build script searches your RimWorld Mods folder and Steam Workshop folder for the required mod assemblies. It also expects the RimWorld 1.7 game assemblies in the game folder.
 
