@@ -3,6 +3,7 @@ using HarmonyLib;
 using ManaOdyssey;
 using ManaOdyssey.Core;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using VanillaPsycastsExpanded;
 using VEF.Abilities;
