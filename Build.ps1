@@ -1,9 +1,19 @@
 $ErrorActionPreference = "Stop"
 $game = "C:\Program Files (x86)\Steam\steamapps\common\RimWorld"
-$managed = Join-Path $game "RimWorldWin64_Data\Managed"
 $localMods = Join-Path $game "Mods"
 $workshop = "C:\Program Files (x86)\Steam\steamapps\workshop\content\294100"
 $project = Join-Path $PSScriptRoot "Source\ManaOdysseyShadowMonarchCompat\ManaOdysseyShadowMonarchCompat.csproj"
+
+# RimWorld installations differ. Some place assemblies in the game root,
+# while others place them in RimWorldWin64_Data\Managed.
+$managedCandidates = @(
+    $game,
+    (Join-Path $game "RimWorldWin64_Data\Managed"),
+    (Join-Path $game "RimWorldWin64_Data\Managed\")
+)
+$managed = $managedCandidates | Where-Object {
+    Test-Path (Join-Path $_ "Assembly-CSharp.dll")
+} | Select-Object -First 1
 
 function Find-ModDll([string]$name) {
     $roots = @($localMods, $workshop) | Where-Object { Test-Path $_ }
@@ -15,9 +25,11 @@ function Find-ModDll([string]$name) {
 }
 
 Write-Host "Finding your installed mod files..."
-if (!(Test-Path (Join-Path $managed "Assembly-CSharp.dll"))) {
-    throw "RimWorld game assemblies were not found at: $managed"
+if (!$managed) {
+    throw "Could not find Assembly-CSharp.dll in the RimWorld game folder or its Managed folder."
 }
+
+Write-Host "Found RimWorld assemblies in: $managed"
 
 $harmonyDll = Find-ModDll "0Harmony.dll"
 $manaDll = Find-ModDll "AManaOdyssey.dll"
@@ -28,7 +40,7 @@ $manaRoot = Split-Path (Split-Path $manaDll -Parent) -Parent
 $vpeRoot = Split-Path (Split-Path (Split-Path $vpeDll -Parent) -Parent) -Parent
 $vefRoot = Split-Path (Split-Path (Split-Path $vefDll -Parent) -Parent) -Parent
 
-Write-Host "Found all required assemblies."
+Write-Host "Found all required mod assemblies."
 Write-Host "Building compatibility DLL..."
 
 dotnet build $project -c Release "/p:RimWorldManagedPath=$managed" "/p:ModsPath=$localMods" "/p:ManaOdysseyPath=$manaRoot" "/p:VPEPath=$vpeRoot" "/p:VEFPath=$vefRoot" "/p:HarmonyDll=$harmonyDll"
