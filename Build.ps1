@@ -4,10 +4,11 @@ $localMods = Join-Path $game "Mods"
 $workshop = "C:\Program Files (x86)\Steam\steamapps\workshop\content\294100"
 $project = Join-Path $PSScriptRoot "Source\ManaOdysseyShadowMonarchCompat\ManaOdysseyShadowMonarchCompat.csproj"
 
-$managedCandidates = @($game, (Join-Path $game "RimWorldWin64_Data\Managed"))
-$managed = $managedCandidates | Where-Object {
-    Test-Path (Join-Path $_ "Assembly-CSharp.dll")
-} | Select-Object -First 1
+if (!(Test-Path (Join-Path $game "Assembly-CSharp.dll"))) { throw "Could not find Assembly-CSharp.dll in the RimWorld game folder." }
+$unityStubs = Join-Path $game "UnityStubs.dll"
+$waylith = Join-Path $game "Waylith.dll"
+if (!(Test-Path $unityStubs)) { throw "Could not find UnityStubs.dll in the RimWorld game folder." }
+if (!(Test-Path $waylith)) { throw "Could not find Waylith.dll in the RimWorld game folder." }
 
 function Find-ModDll([string]$name) {
     $roots = @($localMods, $workshop) | Where-Object { Test-Path $_ }
@@ -15,32 +16,31 @@ function Find-ModDll([string]$name) {
         $found = Get-ChildItem -Path $root -Filter $name -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($found) { return $found.FullName }
     }
-    throw "Could not find $name. Check that the required mod is installed."
+    throw "Could not find $name. Check that the required mod is installed and has its 1.7 files."
 }
 
-Write-Host "Finding your installed mod files..."
-if (!$managed) { throw "Could not find Assembly-CSharp.dll in the RimWorld game folder or its Managed folder." }
-
-$unityDll = Get-ChildItem -Path $managed -Filter "UnityEngine.CoreModule.dll" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-if (!$unityDll) { throw "Could not find UnityEngine.CoreModule.dll. Send this message to ChatGPT." }
-
-Write-Host "Found RimWorld assemblies in: $managed"
-Write-Host "Found Unity assembly: $($unityDll.FullName)"
+Write-Host "Found RimWorld 1.7 assemblies:"
+Write-Host "  $(Join-Path $game 'Assembly-CSharp.dll')"
+Write-Host "  $unityStubs"
+Write-Host "  $waylith"
 
 $harmonyDll = Find-ModDll "0Harmony.dll"
 $manaDll = Find-ModDll "AManaOdyssey.dll"
 $vpeDll = Find-ModDll "VanillaPsycastsExpanded.dll"
 $vefDll = Find-ModDll "VEF.dll"
-
 $manaRoot = Split-Path (Split-Path $manaDll -Parent) -Parent
 $vpeRoot = Split-Path (Split-Path (Split-Path $vpeDll -Parent) -Parent) -Parent
 $vefRoot = Split-Path (Split-Path (Split-Path $vefDll -Parent) -Parent) -Parent
 
-Write-Host "Found all required mod assemblies."
-Write-Host "Building compatibility DLL..."
-
-dotnet build $project -c Release "/p:RimWorldManagedPath=$managed" "/p:ModsPath=$localMods" "/p:ManaOdysseyPath=$manaRoot" "/p:VPEPath=$vpeRoot" "/p:VEFPath=$vefRoot" "/p:HarmonyDll=$harmonyDll" "/p:UnityEngineCoreModuleDll=$($unityDll.FullName)"
-if ($LASTEXITCODE -ne 0) { throw "Build failed. Copy the error text and send it to ChatGPT." }
+Write-Host "Found mod assemblies:"
+Write-Host "  Harmony: $harmonyDll"
+Write-Host "  Mana Odyssey: $manaDll"
+Write-Host "  Vanilla Psycasts Expanded: $vpeDll"
+Write-Host "  Vanilla Expanded Framework: $vefDll"
+Write-Host "Building compatibility DLL with .NET 10..."
+dotnet --list-sdks
+dotnet build $project -c Release "/p:RimWorldPath=$game" "/p:ManaOdysseyPath=$manaRoot" "/p:VPEPath=$vpeRoot" "/p:VEFPath=$vefRoot" "/p:HarmonyDll=$harmonyDll"
+if ($LASTEXITCODE -ne 0) { throw "Build failed. Copy the complete error text and send it to ChatGPT." }
 
 Write-Host ""
 Write-Host "BUILD COMPLETE."
