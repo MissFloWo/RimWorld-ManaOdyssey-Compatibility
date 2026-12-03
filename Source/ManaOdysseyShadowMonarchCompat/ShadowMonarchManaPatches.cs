@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using ManaOdyssey;
 using ManaOdyssey.Core;
 using RimWorld;
 using RimWorld.Planet;
+using ShadowMonarch;
 using UnityEngine;
 using VanillaPsycastsExpanded;
 using VEF.Abilities;
@@ -19,7 +21,7 @@ namespace ManaOdysseyShadowMonarchCompat
         static Startup()
         {
             new Harmony("MissFloWo.ManaOdysseyShadowMonarchCompat").PatchAll();
-            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost patches loaded.");
+            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost and kill-credit patches loaded.");
         }
     }
 
@@ -53,6 +55,56 @@ namespace ManaOdysseyShadowMonarchCompat
             if (core == null || !core.IsMage || mana == null) return false;
             if (ManaCastUtility.FreeMana) return true;
             return mana.Mana >= Cost(extension, pawn);
+        }
+    }
+
+    // Tracks spell-damaged victims until they die, so delayed deaths retain caster credit.
+    internal static class SpellKillAttributionTracker
+    {
+        private struct AttributionEntry
+        {
+            public Pawn Caster;
+            public int ExpireTick;
+        }
+
+        private const int AttributionWindowTicks = 600;
+        private static readonly Dictionary<int, AttributionEntry> RecentSpellVictims =
+            new Dictionary<int, AttributionEntry>();
+
+        internal static void Clear()
+        {
+            RecentSpellVictims.Clear();
+        }
+
+        internal static void RecordSpellHarm(Pawn victim, Pawn caster)
+        {
+            if (victim == null || caster == null || victim == caster) return;
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            RecentSpellVictims[victim.thingIDNumber] = new AttributionEntry
+            {
+                Caster = caster,
+                ExpireTick = now + AttributionWindowTicks
+            };
+        }
+
+        internal static bool TryConsumeCaster(Pawn victim, out Pawn caster)
+        {
+            caster = null;
+            if (victim == null) return false;
+
+            int id = victim.thingIDNumber;
+            if (!RecentSpellVictims.TryGetValue(id, out AttributionEntry entry))
+                return false;
+
+            RecentSpellVictims.Remove(id);
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            if (now > entry.ExpireTick || entry.Caster == null || entry.Caster.Destroyed)
+                return false;
+
+            caster = entry.Caster;
+            return true;
         }
     }
 
@@ -132,6 +184,62 @@ namespace ManaOdysseyShadowMonarchCompat
             float cost = ShadowMonarchMana.Cost(__instance, ability.pawn);
             if (cost > 0f)
                 __result += (string.IsNullOrEmpty(__result) ? "" : "\n") + "Mana cost: " + cost.ToString("0");
+        }
+    }
+
+    // Mana Odyssey's SpellHarm detector distinguishes spell damage from ordinary damage.
+    [HarmonyPatch(typeof(Thing), nameof(Thing.PostApplyDamage))]
+    internal static class Patch_Thing_PostApplyDamage_SpellAttribution
+    {
+        private static void Postfix(Thing __instance, DamageInfo dinfo, float totalDamageDealt)
+        {
+            if (totalDamageDealt <= 0f || !(__instance is Pawn victim)) return;
+            if (!(dinfo.Instigator is Pawn caster) || !ShadowTrainingGameComp.IsMonarch(caster)) return;
+            if (SpellHarm.Is(victim, dinfo))
+                SpellKillAttributionTracker.RecordSpellHarm(victim, caster);
+        }
+    }
+
+    // Shadow Monarch already credits direct Pawn-instigator kills. This patch only handles delayed deaths.
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    internal static class Patch_Pawn_Kill_SpellTrainingCredit
+    {
+        private static void Prefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
+        {
+            if (__instance == null || __instance.Dead) return;
+
+            if (dinfo.HasValue &&
+                dinfo.Value.Instigator is Pawn directInstigator &&
+                ShadowTrainingGameComp.IsMonarch(directInstigator))
+            {
+                SpellKillAttributionTracker.TryConsumeCaster(__instance, out _);
+                return;
+            }
+
+            if (!ShadowMonarchSettings.shadowTrainingEnabled) return;
+            if (!SpellKillAttributionTracker.TryConsumeCaster(__instance, out Pawn spellCaster)) return;
+
+            ShadowTrainingGameComp trainComp = Current.Game?.GetComponent<ShadowTrainingGameComp>();
+            if (trainComp != null)
+                trainComp.RecordMonarchKill(spellCaster);
+        }
+    }
+
+    [HarmonyPatch(typeof(Game), nameof(Game.LoadGame))]
+    internal static class Patch_Game_LoadGame_ClearSpellAttribution
+    {
+        private static void Prefix()
+        {
+            SpellKillAttributionTracker.Clear();
+        }
+    }
+
+    [HarmonyPatch(typeof(Game), nameof(Game.InitNewGame))]
+    internal static class Patch_Game_InitNewGame_ClearSpellAttribution
+    {
+        private static void Prefix()
+        {
+            SpellKillAttributionTracker.Clear();
         }
     }
 }
