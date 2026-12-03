@@ -21,7 +21,7 @@ namespace ManaOdysseyShadowMonarchCompat
         static Startup()
         {
             new Harmony("MissFloWo.ManaOdysseyShadowMonarchCompat").PatchAll();
-            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost and kill-credit patches loaded.");
+            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost, cast-training, and kill-credit patches loaded.");
         }
     }
 
@@ -184,6 +184,23 @@ namespace ManaOdysseyShadowMonarchCompat
             float cost = ShadowMonarchMana.Cost(__instance, ability.pawn);
             if (cost > 0f)
                 __result += (string.IsNullOrEmpty(__result) ? "" : "\n") + "Mana cost: " + cost.ToString("0");
+        }
+    }
+
+    // Counts a Mana Odyssey spell once when its spell execution reaches SpellCaster.Cast.
+    // This is separate from damage and kill attribution, so misses and non-damaging spells count.
+    [HarmonyPatch(typeof(SpellCaster), nameof(SpellCaster.Cast))]
+    internal static class Patch_SpellCaster_Cast_RecordTraining
+    {
+        private static void Postfix(Pawn caster, SpellDef spell)
+        {
+            if (!ShadowMonarchSettings.shadowTrainingEnabled) return;
+            if (caster == null || !caster.Spawned || spell?.steps == null || spell.steps.Count == 0) return;
+            if (caster.Map == null || caster.Map.GetComponent<MapComponent_Vfx>() == null) return;
+            if (!ShadowTrainingGameComp.IsMonarch(caster)) return;
+
+            ShadowTrainingGameComp training = Current.Game?.GetComponent<ShadowTrainingGameComp>();
+            training?.RecordAbilityCast(caster);
         }
     }
 
