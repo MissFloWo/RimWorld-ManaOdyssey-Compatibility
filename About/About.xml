@@ -7,7 +7,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Makes Shadow Monarch abilities spend Mana Odyssey mana instead of psyfocus. Other VPE psycasts are unchanged.</description>
+  <description>Makes Shadow Monarch abilities spend Mana Odyssey mana instead of psyfocus, and credits delayed Mana Odyssey spell kills toward Monarch training. Other VPE psycasts are unchanged.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
