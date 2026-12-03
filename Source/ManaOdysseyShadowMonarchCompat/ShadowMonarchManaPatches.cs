@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using ManaOdyssey;
 using ManaOdyssey.Core;
+using ManaOdyssey.Vfx.Core;
 using RimWorld;
 using RimWorld.Planet;
 using ShadowMonarch;
