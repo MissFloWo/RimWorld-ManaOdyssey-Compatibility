@@ -14,6 +14,7 @@
     <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(RimWorldPath)\Mods\ManaOdyssey</ManaOdysseyPath>
     <VPEPath Condition="'$(VPEPath)' == ''">$(RimWorldPath)\Mods\VanillaPsycastsExpanded</VPEPath>
     <VEFPath Condition="'$(VEFPath)' == ''">$(RimWorldPath)\Mods\VanillaExpandedFramework</VEFPath>
+    <ShadowMonarchPath Condition="'$(ShadowMonarchPath)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3722864624</ShadowMonarchPath>
     <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(RimWorldPath)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
@@ -24,5 +25,6 @@
     <Reference Include="AManaOdyssey"><HintPath>$(ManaOdysseyPath)\Assemblies\AManaOdyssey.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="VanillaPsycastsExpanded"><HintPath>$(VPEPath)\1.7\Assemblies\VanillaPsycastsExpanded.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="VEF"><HintPath>$(VEFPath)\1.7\Assemblies\VEF.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="VPE - ShadowMonarch"><HintPath>$(ShadowMonarchPath)\1.7\Assemblies\VPE - ShadowMonarch.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>
 </Project>
