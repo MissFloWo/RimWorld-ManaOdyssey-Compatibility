@@ -3,11 +3,11 @@
   <name>Mana Odyssey - Shadow Monarch Compatibility</name>
   <author>MissFloWo</author>
   <packageId>MissFloWo.ManaOdysseyShadowMonarchCompat</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Makes Shadow Monarch abilities spend Mana Odyssey mana instead of psyfocus, and credits delayed Mana Odyssey spell kills toward Monarch training. Other VPE psycasts are unchanged.</description>
+  <description>Integrates Shadow Monarch with Mana Odyssey: Shadow Monarch abilities spend Mana instead of psyfocus, Mana Odyssey spell casts count toward daily Monarch ability training, and Mana Odyssey spell kills receive Monarch kill-training credit, including delayed deaths. Other VPE psycasts are unchanged.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
