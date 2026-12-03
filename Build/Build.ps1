@@ -45,7 +45,7 @@ Write-Host "  Vanilla Expanded Framework: $vefDll"
 Write-Host "  Shadow Monarch: $shadowMonarchDll"
 Write-Host "Building compatibility DLL with .NET 10..."
 dotnet --list-sdks
-dotnet build $project -c Release `"/p:RimWorldPath=$game`" `"/p:HarmonyDll=$harmonyDll`" `"/p:ManaOdysseyDll=$manaDll`" `"/p:VPEDll=$vpeDll`" `"/p:VEFDll=$vefDll`" `"/p:ShadowMonarchDll=$shadowMonarchDll`"
+dotnet build $project -c Release "/p:RimWorldPath=$game" "/p:HarmonyDll=$harmonyDll" "/p:ManaOdysseyDll=$manaDll" "/p:VPEDll=$vpeDll" "/p:VEFDll=$vefDll" "/p:ShadowMonarchDll=$shadowMonarchDll"
 if ($LASTEXITCODE -ne 0) { throw "Build failed. Copy the complete error text and send it to ChatGPT." }
 
 Write-Host ""
