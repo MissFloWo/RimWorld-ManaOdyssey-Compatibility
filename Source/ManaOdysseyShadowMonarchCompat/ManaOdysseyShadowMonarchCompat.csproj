@@ -11,20 +11,20 @@
     <AssemblyName>ManaOdysseyShadowMonarchCompat</AssemblyName>
     <RootNamespace>ManaOdysseyShadowMonarchCompat</RootNamespace>
     <RimWorldPath Condition="'$(RimWorldPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
-    <ManaOdysseyPath Condition="'$(ManaOdysseyPath)' == ''">$(RimWorldPath)\Mods\ManaOdyssey</ManaOdysseyPath>
-    <VPEPath Condition="'$(VPEPath)' == ''">$(RimWorldPath)\Mods\VanillaPsycastsExpanded</VPEPath>
-    <VEFPath Condition="'$(VEFPath)' == ''">$(RimWorldPath)\Mods\VanillaExpandedFramework</VEFPath>
-    <ShadowMonarchPath Condition="'$(ShadowMonarchPath)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3722864624</ShadowMonarchPath>
     <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(RimWorldPath)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <ManaOdysseyDll Condition="'$(ManaOdysseyDll)' == ''">$(RimWorldPath)\Mods\ManaOdyssey\Assemblies\AManaOdyssey.dll</ManaOdysseyDll>
+    <VPEDll Condition="'$(VPEDll)' == ''">$(RimWorldPath)\Mods\VanillaPsycastsExpanded\1.7\Assemblies\VanillaPsycastsExpanded.dll</VPEDll>
+    <VEFDll Condition="'$(VEFDll)' == ''">$(RimWorldPath)\Mods\VanillaExpandedFramework\1.7\Assemblies\VEF.dll</VEFDll>
+    <ShadowMonarchDll Condition="'$(ShadowMonarchDll)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3722864624\1.7\Assemblies\VPE - ShadowMonarch.dll</ShadowMonarchDll>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldPath)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityStubs"><HintPath>$(RimWorldPath)\UnityStubs.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Waylith"><HintPath>$(RimWorldPath)\Waylith.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>False</Private></Reference>
-    <Reference Include="AManaOdyssey"><HintPath>$(ManaOdysseyPath)\Assemblies\AManaOdyssey.dll</HintPath><Private>False</Private></Reference>
-    <Reference Include="VanillaPsycastsExpanded"><HintPath>$(VPEPath)\1.7\Assemblies\VanillaPsycastsExpanded.dll</HintPath><Private>False</Private></Reference>
-    <Reference Include="VEF"><HintPath>$(VEFPath)\1.7\Assemblies\VEF.dll</HintPath><Private>False</Private></Reference>
-    <Reference Include="VPE - ShadowMonarch"><HintPath>$(ShadowMonarchPath)\1.7\Assemblies\VPE - ShadowMonarch.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="AManaOdyssey"><HintPath>$(ManaOdysseyDll)</HintPath><Private>False</Private></Reference>
+    <Reference Include="VanillaPsycastsExpanded"><HintPath>$(VPEDll)</HintPath><Private>False</Private></Reference>
+    <Reference Include="VEF"><HintPath>$(VEFDll)</HintPath><Private>False</Private></Reference>
+    <Reference Include="VPE - ShadowMonarch"><HintPath>$(ShadowMonarchDll)</HintPath><Private>False</Private></Reference>
   </ItemGroup>
 </Project>
