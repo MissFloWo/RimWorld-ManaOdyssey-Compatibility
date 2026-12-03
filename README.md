@@ -1,21 +1,32 @@
 # Mana Odyssey - Shadow Monarch Compatibility
 
-A RimWorld 1.7 compatibility mod for Shadow Monarch and Mana Odyssey.
+A RimWorld 1.7 compatibility mod connecting Shadow Monarch abilities and Mana Odyssey's mana and spell systems.
 
-## What it does
+## Features
 
-- Targets Shadow Monarch abilities whose Def names begin with `SM_`.
-- Replaces their VPE psyfocus cost with Mana Odyssey mana.
-- Converts the original psyfocus cost into the same fraction of the pawn's maximum mana.
+### Shadow Monarch ability costs
+- Shadow Monarch abilities with Def names beginning with `SM_` use Mana Odyssey mana instead of psyfocus.
+- Mana cost is based on the ability's original psyfocus cost as a fraction of the pawn's maximum mana.
   - 0.05 psyfocus cost = 5% of maximum mana.
   - 0.20 psyfocus cost = 20% of maximum mana.
   - 0.70 psyfocus cost = 70% of maximum mana.
-- Checks and spends Mana Odyssey mana when an ability is used.
-- Removes the Shadow Monarch ability's requirement for a VPE psycaster implant, psyfocus, and VPE entropy.
+- Respects the pawn's VPE psyfocus-cost-factor stat.
+- Respects Mana Odyssey's free-mana setting.
 - Keeps VPE path unlock restrictions.
-- Leaves other VPE psycasts unchanged.
+- Leaves non-Shadow-Monarch VPE psycasts unchanged.
 
-The cost calculation respects the pawn's VPE psyfocus-cost-factor stat. Mana Odyssey's God mode free-mana setting is respected.
+### Shadow Monarch daily training
+- A successfully executed Mana Odyssey spell counts toward the Monarch's daily ability-use objective.
+- Counts once per spell execution, not once per projectile, VFX step, explosion, or damage tick.
+- Misses and non-damaging spells still count.
+- Failed casts that never reach spell execution do not count.
+- Uses Shadow Monarch's own `RecordAbilityCast` method and training settings.
+
+### Kill training credit
+- Mana Odyssey spell damage is tracked against its caster.
+- Delayed deaths retain the spell caster's kill credit for a short attribution window.
+- Direct kills continue to use Shadow Monarch's normal kill attribution.
+- The delayed-death patch avoids double-counting direct kills.
 
 ## Requirements
 
@@ -30,7 +41,7 @@ The cost calculation respects the pawn's VPE psyfocus-cost-factor stat. Mana Ody
 
 ## Build on Windows
 
-The source is included. The compiled DLL is generated locally because the build needs your installed RimWorld and mod assemblies.
+The compiled DLL is generated locally because the build needs your installed RimWorld and mod assemblies.
 
 1. Install the .NET 10 SDK.
 2. Download this repository using the green Code button, then Download ZIP.
@@ -40,16 +51,16 @@ The source is included. The compiled DLL is generated locally because the build 
 6. Double-click `Build.bat`.
 7. If the build succeeds, the DLL will be created at `1.7/Assemblies/ManaOdysseyShadowMonarchCompat.dll`.
 
-The build script searches your RimWorld Mods folder and Steam Workshop folder for the required mod assemblies. It also expects the RimWorld 1.7 game assemblies in the game folder.
+The build script searches your RimWorld Mods folder and Steam Workshop folder for the required mod assemblies. It prefers assemblies in a `1.7` folder when available and otherwise uses the first matching installed assembly. Check the paths printed by the script if your installed mod versions differ.
 
 ## Install
 
-After building, place the extracted compatibility mod folder in:
+Place the extracted compatibility mod folder in:
 
-`C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods`
+`C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld\\Mods`
 
 Enable this mod after Harmony, Mana Odyssey, Vanilla Expanded Framework, Vanilla Psycasts Expanded, and Shadow Monarch.
 
-## Status
+## Testing status
 
-The source currently builds successfully against the reported RimWorld 1.7 installation. In-game behavior has not yet been verified.
+The source includes the mana-cost, daily cast-training, and delayed kill-credit patches. The latest source revision still needs a local build and in-game test against your installed RimWorld 1.7 assemblies. A successful earlier build does not verify this latest revision.
