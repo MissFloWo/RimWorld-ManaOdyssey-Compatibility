@@ -23,7 +23,7 @@ namespace ManaOdysseyShadowMonarchCompat
         static Startup()
         {
             new Harmony("MissFloWo.ManaOdysseyShadowMonarchCompat").PatchAll();
-            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost, cast-training, and kill-credit patches loaded.");
+            Log.Message("[Mana Odyssey - Shadow Monarch] Mana cost, cast-training, kill-credit, and ISEKAI chest-protection patches loaded.");
         }
     }
 
@@ -216,6 +216,32 @@ namespace ManaOdysseyShadowMonarchCompat
             if (!(dinfo.Instigator is Pawn caster) || !ShadowTrainingGameComp.IsMonarch(caster)) return;
             if (SpellHarm.Is(victim, dinfo))
                 SpellKillAttributionTracker.RecordSpellHarm(victim, caster);
+        }
+    }
+
+    // Mana Odyssey's area spells can otherwise destroy sealed ISEKAI Dungeons treasure chests.
+    // Block only Mana Odyssey spell damage; ordinary damage still follows RimWorld's normal rules.
+    [HarmonyPatch]
+    internal static class Patch_Thing_TakeDamage_ProtectIsekaiTreasureChests
+    {
+        private static readonly HashSet<string> ProtectedChestDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "IsekaiDungeons_TreasureChestPlain",
+            "IsekaiDungeons_TreasureChestFine",
+            "IsekaiDungeons_TreasureChestGrand",
+            "IsekaiDungeons_TreasureChestMythic"
+        };
+
+        private static System.Reflection.MethodBase TargetMethod()
+        {
+            return AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), new[] { typeof(DamageInfo) });
+        }
+
+        private static bool Prefix(Thing __instance, DamageInfo dinfo)
+        {
+            return __instance?.def == null ||
+                   !ProtectedChestDefs.Contains(__instance.def.defName) ||
+                   !SpellHarm.Is(__instance, dinfo);
         }
     }
 

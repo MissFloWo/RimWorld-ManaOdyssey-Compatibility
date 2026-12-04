@@ -28,6 +28,10 @@ A RimWorld 1.7 compatibility mod connecting Shadow Monarch abilities and Mana Od
 - Direct kills continue to use Shadow Monarch's normal kill attribution.
 - The delayed-death patch avoids double-counting direct kills.
 
+### ISEKAI treasure chest protection
+- Mana Odyssey spell damage cannot damage the sealed bronze, silver, gold, or jade treasure chests from ISEKAI Dungeons.
+- Ordinary damage to those chests is unchanged.
+
 ## Requirements
 
 - RimWorld 1.7

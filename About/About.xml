@@ -7,7 +7,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Integrates Shadow Monarch with Mana Odyssey: Shadow Monarch abilities spend Mana instead of psyfocus, Mana Odyssey spell casts count toward daily Monarch ability training, and Mana Odyssey spell kills receive Monarch kill-training credit, including delayed deaths. Other VPE psycasts are unchanged.</description>
+  <description>Integrates Shadow Monarch with Mana Odyssey: Shadow Monarch abilities spend Mana instead of psyfocus, Mana Odyssey spell casts count toward daily Monarch ability training, spell kills receive Monarch kill-training credit including delayed deaths, and Mana Odyssey spells cannot damage sealed ISEKAI Dungeons treasure chests. Other VPE psycasts are unchanged.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
